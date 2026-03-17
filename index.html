@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Sizing Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <h1>Market Sizing</h1>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Streak</span>
+          <span class="stat-value" id="streak">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Answered</span>
+          <span class="stat-value" id="answered">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label for="filter-sector">Sector</label>
+        <select id="filter-sector">
+          <option value="">All sectors</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-difficulty">Difficulty</label>
+        <select id="filter-difficulty">
+          <option value="">All difficulties</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-region">Region</label>
+        <select id="filter-region">
+          <option value="">All regions</option>
+        </select>
+      </div>
+      <button id="btn-apply-filters" class="btn btn-secondary">Apply</button>
+    </div>
+
+    <!-- No markets state -->
+    <div id="no-markets" class="empty-state" hidden>
+      <p>No markets match your filters. Try broadening your selection.</p>
+    </div>
+
+    <!-- Game card -->
+    <div id="game-card" class="card">
+      <div class="card-meta">
+        <span id="meta-sector" class="tag"></span>
+        <span id="meta-difficulty" class="tag tag-difficulty"></span>
+        <span id="meta-region" class="tag"></span>
+      </div>
+
+      <h2 id="market-name" class="market-name"></h2>
+
+      <div class="market-details">
+        <span id="market-unit"></span>
+        &middot;
+        <span id="market-year"></span>
+        &middot;
+        <span id="market-currency"></span>
+      </div>
+
+      <div class="input-row">
+        <div class="input-wrapper">
+          <input
+            type="number"
+            id="estimate-input"
+            class="estimate-input"
+            placeholder="Your estimate"
+            min="0"
+            step="any"
+          />
+          <span class="input-unit">billion</span>
+        </div>
+        <button id="btn-hint" class="btn btn-secondary">Hint</button>
+        <button id="btn-submit" class="btn btn-primary">Submit</button>
+      </div>
+
+      <div id="hint-box" class="hint-box" hidden>
+        <span class="hint-label">Hint</span>
+        <p id="hint-text"></p>
+      </div>
+
+      <!-- Result panel -->
+      <div id="result-panel" class="result-panel" hidden>
+        <div id="result-score-row" class="result-score-row">
+          <div id="result-badge" class="result-badge"></div>
+          <div class="result-error" id="result-error"></div>
+        </div>
+
+        <div class="result-section">
+          <h3 class="result-section-title">Correct answer</h3>
+          <p id="result-answer" class="result-answer"></p>
+        </div>
+
+        <div class="result-section">
+          <h3 class="result-section-title">How to get there</h3>
+          <p id="result-decomposition"></p>
+        </div>
+
+        <div class="result-section result-fact">
+          <h3 class="result-section-title">Fun fact</h3>
+          <p id="result-fun-fact"></p>
+        </div>
+
+        <div class="result-section result-source">
+          <span class="result-section-title">Source: </span>
+          <span id="result-source"></span>
+        </div>
+
+        <button id="btn-next" class="btn btn-primary btn-full">Next Market &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Session complete -->
+    <div id="session-complete" class="card empty-state" hidden>
+      <h2>All done!</h2>
+      <p>You've been through every market in your current filter.</p>
+      <p>Final score: <strong id="final-score"></strong> points across <strong id="final-answered"></strong> questions.</p>
+      <button id="btn-restart" class="btn btn-primary">Start again</button>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
